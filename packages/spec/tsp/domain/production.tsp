@@ -57,11 +57,11 @@ model Qualification {
 }
 
 // ==========================================
-// Производство (Production & Fabrication)
+// Записи производства и заготовки деталей
 // ==========================================
 
-@doc("Производство (сборка структур)")
-model Production {
+@doc("Запись о производстве (сборка структур)")
+model ProductionRecord {
   ...BaseEntity;
   structure_id: int32; // Связь с Structure
 
@@ -83,8 +83,8 @@ model Production {
   reportedBy: User;
 }
 
-@doc("Заготовка деталей")
-model Fabrication {
+@doc("Запись о заготовке деталей")
+model FabricationRecord {
   ...BaseEntity;
   part_id: int32;      // Связь с Part
 

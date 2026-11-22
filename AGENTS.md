@@ -6,7 +6,7 @@
 - `main.tsp` — только импорты и `@service(#{ title: "Steel Planner" })`; модели разнесены по `common/` и `domain/`, HTTP-роуты — в `api/routes.tsp`.
 - Все TypeSpec-файлы объявляют один и тот же `namespace SteelPlanner;` (импорты — до `namespace`): эмиттер выпускает только модели внутри namespace сервиса. Глобальные модели исчезнут из `components.schemas`, дочерние неймспейсы переименуют схемы в `Customers.Customer` и т.п.
 - Все модели подключают `...BaseEntity` из `common/base.tsp` (`@key` + `@visibility(Lifecycle.Read)` для `id`). Связи задаются полями `*_id: int32` (без `@relationship`) и дублирующими их вложенными полями модели (`customer: Customer`, `structure: Structure`, `reportedBy: User`) с `@visibility(Lifecycle.Read)` — в OpenAPI это `readOnly: true`. Это намеренно: мутации принимают только внешние ключи, а `id` для read/update/delete берётся из URL. Русские `@doc` и snake_case-имена полей намеренны; `reportedBy` — исключение, так как `reported_by` уже занято.
-- `api/routes.tsp` требует `import "@typespec/http"` **и** `using Http` — без `using Http` все HTTP-декораторы дают `invalid-ref`. `CustomerType`, `Role`, `Stage` — только `GET list/read`; остальные модели — полный CRUD. Пути `/production-log-records` и `/fabrication-log-records` соответствуют моделям `Production` и `Fabrication`.
+- `api/routes.tsp` требует `import "@typespec/http"` **и** `using Http` — без `using Http` все HTTP-декораторы дают `invalid-ref`. `CustomerType`, `Role`, `Stage` — только `GET list/read`; остальные модели — полный CRUD. Пути `/production-records` и `/fabrication-records` соответствуют моделям `ProductionRecord` и `FabricationRecord`.
 
 ## Команды
 

@@ -109,20 +109,20 @@ interface Qualifications {
   @delete delete(@path id: int32): void;
 }
 
-@route("/production-log-records")
-interface ProductionLogRecords {
-  @get list(): Production[];
-  @get read(@path id: int32): Production;
-  @post create(@body body: Production): Production;
-  @patch update(@path id: int32, @body body: Production): Production;
+@route("/production-records")
+interface ProductionRecords {
+  @get list(): ProductionRecord[];
+  @get read(@path id: int32): ProductionRecord;
+  @post create(@body body: ProductionRecord): ProductionRecord;
+  @patch update(@path id: int32, @body body: ProductionRecord): ProductionRecord;
   @delete delete(@path id: int32): void;
 }
 
-@route("/fabrication-log-records")
-interface FabricationLogRecords {
-  @get list(): Fabrication[];
-  @get read(@path id: int32): Fabrication;
-  @post create(@body body: Fabrication): Fabrication;
-  @patch update(@path id: int32, @body body: Fabrication): Fabrication;
+@route("/fabrication-records")
+interface FabricationRecords {
+  @get list(): FabricationRecord[];
+  @get read(@path id: int32): FabricationRecord;
+  @post create(@body body: FabricationRecord): FabricationRecord;
+  @patch update(@path id: int32, @body body: FabricationRecord): FabricationRecord;
   @delete delete(@path id: int32): void;
 }
