@@ -3,8 +3,9 @@
 ## Структура
 
 - Единственный TypeSpec-проект — `packages/spec/tsp/`. В корне нет `package.json`, `tspconfig.yaml`, исходников, тестов, линтеров и CI: все команды запускаются из `packages/spec/tsp`, не из корня.
-- `main.tsp` содержит только модели предметной области. Нет `@service`, `@route` и операций, поэтому в сгенерированном OpenAPI `paths: {}`, а HTTP-маршруты задаёт сервер.
-- Все модели используют `@key id: int32` с `@visibility(Lifecycle.Read)`. Связи задаются полями `*_id: int32` (без `@relationship`) и дублирующими их вложенными полями модели (`customer: Customer`, `structure: Structure`, `reportedBy: User`) с `@visibility(Lifecycle.Read)` — в OpenAPI это `readOnly: true`. Русские `@doc` и snake_case-имена полей намеренны; `reportedBy` — исключение, так как `reported_by` уже занято.
+- `main.tsp` — только импорты и `@service(#{ title: "Steel Planner" })`; модели разнесены по `common/` и `domain/`. `@route` и операций нет, поэтому в OpenAPI `paths: {}`, а HTTP-маршруты задаёт сервер.
+- Все TypeSpec-файлы объявляют один и тот же `namespace SteelPlanner;` (импорты — до `namespace`): эмиттер выпускает только модели внутри namespace сервиса. Глобальные модели исчезнут из `components.schemas`, дочерние неймспейсы переименуют схемы в `Customers.Customer` и т.п.
+- Все модели подключают `...BaseEntity` из `common/base.tsp` (`@key` + `@visibility(Lifecycle.Read)` для `id`). Связи задаются полями `*_id: int32` (без `@relationship`) и дублирующими их вложенными полями модели (`customer: Customer`, `structure: Structure`, `reportedBy: User`) с `@visibility(Lifecycle.Read)` — в OpenAPI это `readOnly: true`. Русские `@doc` и snake_case-имена полей намеренны; `reportedBy` — исключение, так как `reported_by` уже занято.
 
 ## Команды
 
