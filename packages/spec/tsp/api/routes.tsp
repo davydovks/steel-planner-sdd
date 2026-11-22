@@ -42,8 +42,8 @@ interface Stages {
 interface Customers {
   @get list(): Customer[] | ApiError;
   @get read(@path id: int32): Customer | ApiError;
-  @post create(@body body: Customer): Customer | ApiError;
-  @patch update(@path id: int32, @body body: Customer): Customer | ApiError;
+  @post create(@body body: Create<Customer>): Customer | ApiError;
+  @patch update(@path id: int32, @body body: Update<Customer>): Customer | ApiError;
   @delete delete(@path id: int32): void | ApiError;
 }
 
@@ -52,8 +52,8 @@ interface Customers {
 interface Orders {
   @get list(): Order[] | ApiError;
   @get read(@path id: int32): Order | ApiError;
-  @post create(@body body: Order): Order | ApiError;
-  @patch update(@path id: int32, @body body: Order): Order | ApiError;
+  @post create(@body body: Create<Order>): Order | ApiError;
+  @patch update(@path id: int32, @body body: Update<Order>): Order | ApiError;
   @delete delete(@path id: int32): void | ApiError;
 }
 
@@ -62,8 +62,8 @@ interface Orders {
 interface Structures {
   @get list(): Structure[] | ApiError;
   @get read(@path id: int32): Structure | ApiError;
-  @post create(@body body: Structure): Structure | ApiError;
-  @patch update(@path id: int32, @body body: Structure): Structure | ApiError;
+  @post create(@body body: Create<Structure>): Structure | ApiError;
+  @patch update(@path id: int32, @body body: Update<Structure>): Structure | ApiError;
   @delete delete(@path id: int32): void | ApiError;
 }
 
@@ -72,8 +72,8 @@ interface Structures {
 interface Parts {
   @get list(): Part[] | ApiError;
   @get read(@path id: int32): Part | ApiError;
-  @post create(@body body: Part): Part | ApiError;
-  @patch update(@path id: int32, @body body: Part): Part | ApiError;
+  @post create(@body body: Create<Part>): Part | ApiError;
+  @patch update(@path id: int32, @body body: Update<Part>): Part | ApiError;
   @delete delete(@path id: int32): void | ApiError;
 }
 
@@ -82,8 +82,8 @@ interface Parts {
 interface PartQuantities {
   @get list(): PartQuantity[] | ApiError;
   @get read(@path id: int32): PartQuantity | ApiError;
-  @post create(@body body: PartQuantity): PartQuantity | ApiError;
-  @patch update(@path id: int32, @body body: PartQuantity): PartQuantity | ApiError;
+  @post create(@body body: Create<PartQuantity>): PartQuantity | ApiError;
+  @patch update(@path id: int32, @body body: Update<PartQuantity>): PartQuantity | ApiError;
   @delete delete(@path id: int32): void | ApiError;
 }
 
@@ -96,8 +96,8 @@ interface PartQuantities {
 interface Users {
   @get list(): User[] | ApiError;
   @get read(@path id: int32): User | ApiError;
-  @post create(@body body: User): User | ApiError;
-  @patch update(@path id: int32, @body body: User): User | ApiError;
+  @post create(@body body: Create<User>): User | ApiError;
+  @patch update(@path id: int32, @body body: Update<User>): User | ApiError;
   @delete delete(@path id: int32): void | ApiError;
 }
 
@@ -106,8 +106,8 @@ interface Users {
 interface Operators {
   @get list(): Operator[] | ApiError;
   @get read(@path id: int32): Operator | ApiError;
-  @post create(@body body: Operator): Operator | ApiError;
-  @patch update(@path id: int32, @body body: Operator): Operator | ApiError;
+  @post create(@body body: Create<Operator>): Operator | ApiError;
+  @patch update(@path id: int32, @body body: Update<Operator>): Operator | ApiError;
   @delete delete(@path id: int32): void | ApiError;
 }
 
@@ -116,8 +116,8 @@ interface Operators {
 interface Qualifications {
   @get list(): Qualification[] | ApiError;
   @get read(@path id: int32): Qualification | ApiError;
-  @post create(@body body: Qualification): Qualification | ApiError;
-  @patch update(@path id: int32, @body body: Qualification): Qualification | ApiError;
+  @post create(@body body: Create<Qualification>): Qualification | ApiError;
+  @patch update(@path id: int32, @body body: Update<Qualification>): Qualification | ApiError;
   @delete delete(@path id: int32): void | ApiError;
 }
 
@@ -126,8 +126,8 @@ interface Qualifications {
 interface ProductionRecords {
   @get list(): ProductionRecord[] | ApiError;
   @get read(@path id: int32): ProductionRecord | ApiError;
-  @post create(@body body: ProductionRecord): ProductionRecord | ApiError;
-  @patch update(@path id: int32, @body body: ProductionRecord): ProductionRecord | ApiError;
+  @post create(@body body: Create<ProductionRecord>): ProductionRecord | ApiError;
+  @patch update(@path id: int32, @body body: Update<ProductionRecord>): ProductionRecord | ApiError;
   @delete delete(@path id: int32): void | ApiError;
 }
 
@@ -136,7 +136,7 @@ interface ProductionRecords {
 interface FabricationRecords {
   @get list(): FabricationRecord[] | ApiError;
   @get read(@path id: int32): FabricationRecord | ApiError;
-  @post create(@body body: FabricationRecord): FabricationRecord | ApiError;
-  @patch update(@path id: int32, @body body: FabricationRecord): FabricationRecord | ApiError;
+  @post create(@body body: Create<FabricationRecord>): FabricationRecord | ApiError;
+  @patch update(@path id: int32, @body body: Update<FabricationRecord>): FabricationRecord | ApiError;
   @delete delete(@path id: int32): void | ApiError;
 }
