@@ -13,18 +13,21 @@ namespace SteelPlanner;
 // ==========================================
 
 @route("/customer-types")
+@tag("CustomerTypes")
 interface CustomerTypes {
   @get list(): CustomerType[] | ApiError;
   @get read(@path id: int32): CustomerType | ApiError;
 }
 
 @route("/roles")
+@tag("Roles")
 interface Roles {
   @get list(): Role[] | ApiError;
   @get read(@path id: int32): Role | ApiError;
 }
 
 @route("/stages")
+@tag("Stages")
 interface Stages {
   @get list(): Stage[] | ApiError;
   @get read(@path id: int32): Stage | ApiError;
@@ -35,6 +38,7 @@ interface Stages {
 // ==========================================
 
 @route("/customers")
+@tag("Customers")
 interface Customers {
   @get list(): Customer[] | ApiError;
   @get read(@path id: int32): Customer | ApiError;
@@ -44,6 +48,7 @@ interface Customers {
 }
 
 @route("/orders")
+@tag("Orders")
 interface Orders {
   @get list(): Order[] | ApiError;
   @get read(@path id: int32): Order | ApiError;
@@ -53,6 +58,7 @@ interface Orders {
 }
 
 @route("/structures")
+@tag("Structures")
 interface Structures {
   @get list(): Structure[] | ApiError;
   @get read(@path id: int32): Structure | ApiError;
@@ -62,6 +68,7 @@ interface Structures {
 }
 
 @route("/parts")
+@tag("Parts")
 interface Parts {
   @get list(): Part[] | ApiError;
   @get read(@path id: int32): Part | ApiError;
@@ -71,6 +78,7 @@ interface Parts {
 }
 
 @route("/part-quantities")
+@tag("PartQuantities")
 interface PartQuantities {
   @get list(): PartQuantity[] | ApiError;
   @get read(@path id: int32): PartQuantity | ApiError;
@@ -84,6 +92,7 @@ interface PartQuantities {
 // ==========================================
 
 @route("/users")
+@tag("Users")
 interface Users {
   @get list(): User[] | ApiError;
   @get read(@path id: int32): User | ApiError;
@@ -93,6 +102,7 @@ interface Users {
 }
 
 @route("/operators")
+@tag("Operators")
 interface Operators {
   @get list(): Operator[] | ApiError;
   @get read(@path id: int32): Operator | ApiError;
@@ -102,6 +112,7 @@ interface Operators {
 }
 
 @route("/qualifications")
+@tag("Qualifications")
 interface Qualifications {
   @get list(): Qualification[] | ApiError;
   @get read(@path id: int32): Qualification | ApiError;
@@ -111,6 +122,7 @@ interface Qualifications {
 }
 
 @route("/production-records")
+@tag("ProductionRecords")
 interface ProductionRecords {
   @get list(): ProductionRecord[] | ApiError;
   @get read(@path id: int32): ProductionRecord | ApiError;
@@ -120,6 +132,7 @@ interface ProductionRecords {
 }
 
 @route("/fabrication-records")
+@tag("FabricationRecords")
 interface FabricationRecords {
   @get list(): FabricationRecord[] | ApiError;
   @get read(@path id: int32): FabricationRecord | ApiError;
