@@ -1,0 +1,13 @@
+# AGENTS.md
+
+## Структура
+
+- Единственный TypeSpec-проект — `packages/spec/tsp/`. В корне нет `package.json`, `tspconfig.yaml`, исходников, тестов, линтеров и CI: все команды запускаются из `packages/spec/tsp`, не из корня.
+- `main.tsp` содержит только модели предметной области. Нет `@service`, `@route` и операций, поэтому в сгенерированном OpenAPI `paths: {}`, а HTTP-маршруты задаёт сервер.
+- Все модели используют `@key id: int32`; связи — обычные поля `*_id: int32`, без `@relationship`. Русские `@doc` и snake_case-имена полей намеренны.
+
+## Команды
+
+- Проверка/сборка: `npm exec tsp -- compile .` (из `packages/spec/tsp`). Установленный TypeSpec 1.18 требует подкоманду `compile`: `npm exec tsp` и `npm exec tsp -- --emit ...` только печатают help и завершаются с ошибкой.
+- `tspconfig.yaml` подключает только `@typespec/openapi3` → `tsp-output/schema/openapi.yaml` (OpenAPI 3.1.0). `@typespec/http-client-js` здесь не установлен; без операций его подключение даёт `can't-find-client`, поэтому не добавлять его безрезультатно.
+- `tsp-output/` и `dist/` заигнорированы локальным `.gitignore` — сгенерированные файлы не коммитить.
