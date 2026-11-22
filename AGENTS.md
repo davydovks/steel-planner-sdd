@@ -4,7 +4,7 @@
 
 - Единственный TypeSpec-проект — `packages/spec/tsp/`. В корне нет `package.json`, `tspconfig.yaml`, исходников, тестов, линтеров и CI: все команды запускаются из `packages/spec/tsp`, не из корня.
 - `main.tsp` содержит только модели предметной области. Нет `@service`, `@route` и операций, поэтому в сгенерированном OpenAPI `paths: {}`, а HTTP-маршруты задаёт сервер.
-- Все модели используют `@key id: int32`; связи — обычные поля `*_id: int32`, без `@relationship`. Русские `@doc` и snake_case-имена полей намеренны.
+- Все модели используют `@key id: int32` с `@visibility(Lifecycle.Read)`. Связи задаются полями `*_id: int32` (без `@relationship`) и дублирующими их вложенными полями модели (`customer: Customer`, `structure: Structure`, `reportedBy: User`) с `@visibility(Lifecycle.Read)` — в OpenAPI это `readOnly: true`. Русские `@doc` и snake_case-имена полей намеренны; `reportedBy` — исключение, так как `reported_by` уже занято.
 
 ## Команды
 
