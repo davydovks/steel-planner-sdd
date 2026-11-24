@@ -80,7 +80,7 @@ model ProductionRecord {
   reported_by: int32;  // Связь с User
 
   @visibility(Lifecycle.Read)
-  reportedBy: User;
+  reporter: User;
 }
 
 @doc("Запись о заготовке деталей")
@@ -99,5 +99,5 @@ model FabricationRecord {
   reported_by: int32;  // Связь с User
 
   @visibility(Lifecycle.Read)
-  reportedBy: User;
+  reporter: User;
 }
