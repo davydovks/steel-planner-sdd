@@ -16,7 +16,7 @@
       "backend-laravel": {
         "generatorName": "php-laravel",
         "inputSpec": "./tsp-output/schema/openapi.yaml",
-        "output": "../../backend"
+        "output": "../../backend/generated"
       }
     }
   }
