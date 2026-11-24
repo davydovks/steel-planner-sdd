@@ -6,7 +6,7 @@
   "scripts": {
     "spec:generate": "tsp compile .",
     "codegen:frontend": "openapi-generator-cli generate --generator-key frontend-ts",
-    "codegen:backend": "openapi-generator-cli generate --generator-key backend-laravel",
+    "codegen:backend": "openapi-generator-cli generate --generator-key backend-laravel && php ../../backend/scripts/patch-generated.php",
     "codegen": "npm run spec:generate && npm run codegen:frontend && npm run codegen:backend"
   },
   "dependencies": {
