@@ -32,6 +32,10 @@ model User {
   role: Role;
   first_name: string;
   last_name: string;
+  email: string;
+
+  @visibility(Lifecycle.Create, Lifecycle.Update)
+  password: string;
 }
 
 @doc("Физический исполнитель (рабочий)")
