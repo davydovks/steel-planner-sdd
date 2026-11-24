@@ -1,10 +1,29 @@
 # MacOS
 .DS_Store
 
-# Default TypeSpec output
+# IDE
+.idea/
+.vscode/
+.gigacode_vsc
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
 tsp-output/
 dist/
+.vite/
+/public/build
 
-# Dependency directories
-node_modules/
-.gigacode_vsc
+# Local environment
+.env
+.env.backup
+.env.production
+.env.*.local
+!.env.example
+
+# Logs and caches
+*.log
+.phpunit.result.cache
+.phpunit.cache/
