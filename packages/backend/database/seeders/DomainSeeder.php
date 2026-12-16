@@ -14,7 +14,7 @@ final class DomainSeeder extends Seeder
 {
     public function run(): void
     {
-        foreach (['Юридическое лицо', 'Индивидуальный предприниматель'] as $name) {
+        foreach (['Юридическое лицо', 'Индивидуальный предприниматель', 'Физическое лицо'] as $name) {
             CustomerType::query()->firstOrCreate(['name' => $name]);
         }
 
@@ -22,7 +22,7 @@ final class DomainSeeder extends Seeder
             Role::query()->firstOrCreate(['name' => $name]);
         }
 
-        foreach (['Резка', 'Сварка', 'Окраска', 'Сборка'] as $name) {
+        foreach (['Сборка', 'Сварка', 'Окраска'] as $name) {
             Stage::query()->firstOrCreate(['name' => $name]);
         }
 
